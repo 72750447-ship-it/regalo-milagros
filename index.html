@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Sorpresa para Milagros 🎄</title>
+<style>
+    body {
+        margin: 0;
+        font-family: 'Arial', sans-serif;
+        background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        text-align: center;
+    }
+    .card {
+        background: white;
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        max-width: 360px;
+        animation: pop 1s ease;
+    }
+    h1 { color: #e63946; }
+    button {
+        background: #e63946;
+        color: white;
+        border: none;
+        padding: 12px 20px;
+        border-radius: 30px;
+        font-size: 16px;
+        cursor: pointer;
+        margin-top: 15px;
+    }
+    button:hover { background: #d62828; }
+    .hidden { display: none; }
+    @keyframes pop {
+        0% { transform: scale(0.8); opacity: 0; }
+        100% { transform: scale(1); opacity: 1; }
+    }
+</style>
+</head>
+<body>
+
+<!-- 🎵 Música alegre -->
+<audio id="happyMusic" loop>
+    <source src="https://cdn.pixabay.com/audio/2022/10/30/audio_946b1b4df1.mp3" type="audio/mpeg">
+</audio>
+
+<!-- 🎄 Música navideña -->
+<audio id="christmasMusic" loop>
+    <source src="https://cdn.pixabay.com/audio/2022/11/22/audio_7f9c77c1a3.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+    <h1>🎄 Hola Milagros 🎄</h1>
+    <p>Antes de empezar…<br>activa el modo sonrisa 😏</p>
+    <button onclick="start()">Empezar 🎶</button>
+
+    <div id="msg1" class="hidden">
+        <p>⏳ Cargando buena vibra…</p>
+        <p>😄✨🎉</p>
+        <button onclick="next2()">Continuar 👉</button>
+    </div>
+
+    <div id="msg2" class="hidden">
+        <p>🎁 Este no es un regalo cualquiera…</p>
+        <p>es uno que llega directo al corazón 💖</p>
+        <button onclick="next3()">Ok, quiero verlo 👀</button>
+    </div>
+
+    <div id="msg3" class="hidden">
+        <h2>💖 Sorpresa 💖</h2>
+        <p>
+            Conocerte ha sido<br>
+            una de las cosas más bonitas<br>
+            de este año ✨
+        </p>
+        <p>
+            Gracias por tu sonrisa,<br>
+            tu energía tan linda<br>
+            y por hacer especiales<br>
+            los momentos simples 😌
+        </p>
+        <p>🎄 Feliz Navidad, Milagros 🎄</p>
+        <p style="font-size:14px;">— Anthony</p>
+    </div>
+</div>
+
+<script>
+const happy = document.getElementById("happyMusic");
+const christmas = document.getElementById("christmasMusic");
+
+function start() {
+    happy.play();
+    document.querySelector("button").style.display = "none";
+    document.getElementById("msg1").style.display = "block";
+}
+
+function next2() {
+    document.getElementById("msg1").style.display = "none";
+    document.getElementById("msg2").style.display = "block";
+}
+
+function next3() {
+    happy.pause();
+    happy.currentTime = 0;
+    christmas.play();
+    document.getElementById("msg2").style.display = "none";
+    document.getElementById("msg3").style.display = "block";
+}
+</script>
+
+</body>
+</html>
